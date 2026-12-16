@@ -1,0 +1,11 @@
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.30
+sqlalchemy>=2.0.30,<2.1
+psycopg[binary]>=3.2,<4
+# Pure-Python fallback driver, used automatically when psycopg's native libpq cannot load
+# (e.g. Windows Application Control blocking the DLL on a developer laptop).
+pg8000>=1.31
+databricks-sdk>=0.60
+pydantic>=2.7,<3
+python-dotenv>=1.0
+tzdata>=2024.1

@@ -1,0 +1,8 @@
+# Databricks Apps runtime configuration.
+# PGHOST / PGPORT / PGDATABASE / PGUSER / PGSSLMODE are injected automatically by the
+# app's Lakebase "database" resource (see resources/app.yml). The Postgres password is a
+# short-lived OAuth token minted at runtime for the app's service principal - nothing is stored.
+command: ["python", "run.py"]
+env:
+  - name: DB_SCHEMA
+    value: matchmaker

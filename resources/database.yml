@@ -1,0 +1,6 @@
+# Lakebase: Databricks' fully managed, serverless PostgreSQL.
+resources:
+  database_instances:
+    matchmaker_db:
+      name: ${var.db_instance_name}
+      capacity: ${var.db_capacity}

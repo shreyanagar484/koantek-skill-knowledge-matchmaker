@@ -1,0 +1,16 @@
+# The Databricks App (FastAPI backend + built React UI) and its Lakebase binding.
+resources:
+  apps:
+    matchmaker_app:
+      name: ${var.app_name}
+      description: Koantek Skill & Knowledge Matchmaker - discover peers across client engagements and request knowledge-sharing sessions.
+      source_code_path: ../backend
+      resources:
+        # Grants the app's service principal CONNECT + CREATE on the database and injects
+        # PGHOST / PGPORT / PGDATABASE / PGUSER / PGSSLMODE into the app environment.
+        - name: lakebase
+          description: Application database
+          database:
+            instance_name: ${resources.database_instances.matchmaker_db.name}
+            database_name: databricks_postgres
+            permission: CAN_CONNECT_AND_CREATE

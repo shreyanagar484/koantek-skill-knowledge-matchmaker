@@ -1,0 +1,40 @@
+# Declarative Automation Bundle for the Koantek Skill & Knowledge Matchmaker.
+#
+#   databricks bundle validate
+#   databricks bundle deploy            # creates/updates Lakebase instance + app
+#   databricks bundle run matchmaker_app # (re)starts the app with the latest source
+#
+# The workspace host comes from your Databricks CLI profile (DATABRICKS_CONFIG_PROFILE
+# or --profile); no hosts, tokens or passwords are stored in this repository.
+bundle:
+  name: koantek-matchmaker
+
+include:
+  - resources/*.yml
+
+variables:
+  app_name:
+    description: Databricks App name (lowercase letters, digits, hyphens).
+    default: koantek-matchmaker
+  db_instance_name:
+    description: Lakebase (managed Postgres) instance name.
+    default: koantek-matchmaker-db
+  db_capacity:
+    description: Lakebase compute size.
+    default: CU_1
+
+sync:
+  # The React build output is git-ignored but must be uploaded with the app.
+  include:
+    - backend/static/**
+  exclude:
+    - .venv/**
+    - frontend/node_modules/**
+    - "**/__pycache__/**"
+    - backend/.env
+
+targets:
+  dev:
+    default: true
+    workspace:
+      root_path: ~/.bundle/${bundle.name}/${bundle.target}
