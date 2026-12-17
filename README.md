@@ -83,3 +83,9 @@ koantek-matchmaker/
 * User identity comes from the Databricks Apps sign-in proxy. The local-only `DEV_USER_EMAIL` override
   is ignored when the app runs on Databricks.
 * `backend/.env` and other local files are git-ignored and excluded from the bundle upload.
+
+## Live Demo
+
+- **Application URL:** https://koantek-matchmaker-7474656045433516.aws.databricksapps.com
+
+Note: The application requires Databricks workspace authentication.
